@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub 사용자 목록</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        img {
+            border-radius: 50%;
+        }
+        .btn {
+            padding: 8px 16px;
+            margin: 5px;
+            text-decoration: none;
+            color: white;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .btn-add {
+            background-color: #4CAF50;
+        }
+        .btn-detail {
+            background-color: #2196F3;
+        }
+        .btn-edit {
+            background-color: #ff9800;
+        }
+        .btn-delete {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+<h1>GitHub 사용자 목록</h1>
+
+<a href="/github/add" class="btn btn-add">새 사용자 추가</a>
+
+<br><br>
+
+<table>
+    <thead>
+    <tr>
+        <th>프로필</th>
+        <th>GitHub 아이디</th>
+        <th>이름</th>
+        <th>팔로워</th>
+        <th>저장소</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td>
+            <img th:src="${user.avatarUrl}" alt="프로필" width="50" height="50">
+        </td>
+        <td th:text="${user.githubUsername}"></td>
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.followers}"></td>
+        <td th:text="${user.publicRepos}"></td>
+        <td>
+            <a th:href="@{/github/detail/{id}(id=${user.id})}" class="btn btn-detail">상세</a>
+            <a th:href="@{/github/edit/{id}(id=${user.id})}" class="btn btn-edit">수정</a>
+            <a th:href="@{/github/delete/{id}(id=${user.id})}"
+               class="btn btn-delete"
+               onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:if="${#lists.isEmpty(users)}">
+    <p>저장된 사용자가 없습니다. 새 사용자를 추가해보세요!</p>
+</div>
+</body>
+</html>

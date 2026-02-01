@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>사용자 정보 수정</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .current-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .btn {
+            padding: 12px 24px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #ff9800;
+        }
+        .btn-secondary {
+            background-color: #gray;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>사용자 정보 수정</h1>
+
+    <div class="current-info">
+        <p><strong>현재 GitHub 아이디:</strong> <span th:text="${user.githubUsername}"></span></p>
+        <p><strong>현재 이름:</strong> <span th:text="${user.name}"></span></p>
+    </div>
+
+    <form th:action="@{/github/update/{id}(id=${user.id})}" method="post">
+        <label for="username">새 GitHub 아이디:</label>
+        <input type="text" id="username" name="username"
+               th:value="${user.githubUsername}" required>
+
+        <button type="submit" class="btn btn-primary">수정</button>
+        <a href="/github/list" class="btn btn-secondary">취소</a>
+    </form>
+
+    <br>
+    <p style="color: #666; font-size: 14px;">
+
+    </p>
+</div>
+</body>
+</html>
+
+
